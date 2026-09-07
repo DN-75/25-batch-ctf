@@ -5,13 +5,16 @@ export const dynamic = 'force-dynamic'
 const VALID_USERNAME = 'Marisol_Dev'
 const VALID_PASSWORD = 'Pippey_1995' // generated via CUPP from persona details
 
+const ALT_USERNAME = 'alex_wanders92'
+const ALT_PASSWORD = 'Bella2004'
+
 // ─── POST /api/login ────────────────────────────────────────────────────────
 // Accepts application/x-www-form-urlencoded, multipart/form-data, and JSON.
 // Matches Hydra's http-post-form module while allowing seamless browser login.
 // ────────────────────────────────────────────────────────────────────────────
 export async function POST(request: Request) {
-  let username = ''
-  let password = ''
+  let username:any = ''
+  let password:any = ''
 
   const contentType = request.headers.get('content-type') || ''
 
@@ -32,8 +35,8 @@ export async function POST(request: Request) {
       try {
         const text = await request.text()
         const params = new URLSearchParams(text)
-        username = params.get('username') || params.get('staff_name') || params.get('email') || ''
-        password = params.get('password') || params.get('passphrase') || ''
+        username = params.get('username')
+        password = params.get('password')
       } catch {
         // fallback
       }
@@ -44,18 +47,12 @@ export async function POST(request: Request) {
   password = (password || '').trim()
 
   // ── Success condition ─────────────────────────────────────────────────────
-  // 1. Exact CTF Challenge credentials (used by Hydra wordlist attack)
-  const isCtfAlex = username === VALID_USERNAME && password === VALID_PASSWORD
+  // STRICT: Access is ONLY granted when BOTH a valid username AND its matching password are provided.
+  const isValidUser =
+    (username.toLowerCase() === VALID_USERNAME.toLowerCase() && password === VALID_PASSWORD) ||
+    (username.toLowerCase() === ALT_USERNAME.toLowerCase() && password === ALT_PASSWORD)
 
-  // 2. Convenience developer / admin / staff access credentials
-  const isStaff =
-    (username.toLowerCase() === 'admin' && (password === 'admin' || password === 'password' || password === 'Bella2004')) ||
-    (username.toLowerCase() === 'staff' && (password === 'staff' || password === 'password' || password === 'Bella2004')) ||
-    (username.toLowerCase() === 'shift' && (password === 'shift' || password === 'password' || password === 'Bella2004')) ||
-    (username.toLowerCase() === 'un@gmail.com' && (password === 'admin' || password === 'password' || password === 'Bella2004' || password === 'shift')) ||
-    (password === VALID_PASSWORD) // Any staff name with the valid CTF passphrase!
-
-  if (isCtfAlex || isStaff) {
+  if (isValidUser) {
     const isHtmlNav =
       request.headers.get('accept')?.includes('text/html') ||
       request.headers.get('sec-fetch-dest') === 'document'
