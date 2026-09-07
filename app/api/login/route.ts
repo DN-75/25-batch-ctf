@@ -10,9 +10,9 @@ const VALID_PASSWORD = 'Bella2004' // generated via CUPP from persona details
 // This matches exactly what Hydra's http-post-form module sends, so the
 // browser form and Hydra attack the same code path identically.
 //
-// Hydra command students will run:
-//   hydra -l alex_wanders92 -P wordlist.txt <ec2-ip> http-post-form \
-//     "/api/login:username=^USER^&password=^PASS^:Invalid credentials"
+// Base Hydra command students will run:
+//   hydra -l alex_wanders92 -P wordlist.txt 16.171.134.81 http-post-form \
+//     "/api/login:username=^USER^&password=^PASS^:Invalid credentials" -f -V
 //
 // The failure string "Invalid credentials" MUST appear in the 401 body —
 // that is how Hydra tells a failed attempt from a successful one.
