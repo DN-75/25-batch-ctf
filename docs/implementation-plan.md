@@ -339,7 +339,7 @@ echo "🔨 Building Next.js application..."
 npm run build
 
 echo "🔄 Restarting application with PM2..."
-pm2 restart ctf-app
+pm2 restart ctf-login
 
 echo "✅ Deployment complete!"
 ```
