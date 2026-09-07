@@ -38,11 +38,12 @@ export async function POST(request: Request) {
 
   // ── Failure path ──────────────────────────────────────────────────────────
   // "Invalid credentials" is the exact string Hydra watches for to detect failure.
-  // No delay here — any delay slows Hydra and makes the live demo frustrating.
+  // We return status 200 (not 401) because Hydra's http-post-form module treats
+  // 401 as HTTP Basic Auth and throws an error instead of continuing form brute-force.
   return new Response(
     JSON.stringify({ success: false, message: 'Invalid credentials' }),
     {
-      status: 401,
+      status: 200,
       headers: { 'Content-Type': 'application/json' },
     }
   )
