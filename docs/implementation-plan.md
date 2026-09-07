@@ -115,11 +115,12 @@ const password = formData.get('password') as string
    - Set a cookie: `session=valid`
    - Return HTTP `200` with JSON `{ success: true }`
 4. **On failure:**
-   - Return HTTP `401` with JSON `{ success: false, message: 'Invalid credentials' }`
+   - Return HTTP `200` with JSON `{ success: false, message: 'Invalid credentials' }`
+   - Must return `200` (not `401`), because Hydra's `http-post-form` module treats `401` as HTTP Basic Auth and aborts with an error
    - **No delay added** — delay would slow Hydra and confuse the demo
 
 **Hydra failure string:**
-The string Hydra uses to detect a failed login must appear in the `401` response body.
+The string Hydra uses to detect a failed login must appear in the failure response body.
 Use `"Invalid credentials"` — this matches the Hydra command:
 ```bash
 hydra -l alex_wanders92 -P wordlist.txt <ec2-ip> http-post-form \
@@ -151,7 +152,7 @@ export async function POST(request: Request) {
   return new Response(
     JSON.stringify({ success: false, message: 'Invalid credentials' }),
     {
-      status: 401,
+      status: 200,
       headers: { 'Content-Type': 'application/json' },
     }
   )
@@ -291,10 +292,10 @@ curl -X POST http://<ec2-ip>/api/login \
   -v
 # Expected: HTTP 200 + Set-Cookie: session=valid
 
-# Confirm wrong password returns 401 + failure string
+# Confirm wrong password returns 200 + failure string
 curl -X POST http://<ec2-ip>/api/login \
   -d "username=alex_wanders92&password=wrongpassword"
-# Expected: HTTP 401 + body contains "Invalid credentials"
+# Expected: HTTP 200 + body contains "Invalid credentials"
 
 # Full pipeline test — run Hydra yourself before the event
 hydra -l alex_wanders92 -P wordlist.txt <ec2-ip> http-post-form \
@@ -302,7 +303,56 @@ hydra -l alex_wanders92 -P wordlist.txt <ec2-ip> http-post-form \
 # Expected: Hydra finds Bella2004 within the time budget
 ```
 
-### 6. Post-Event Teardown
+### 6. Updating the App After Git Push (Method 1)
+
+When you push new changes to your GitHub repository, update the EC2 instance using either of the following options:
+
+#### Option A: Manual Pull & Rebuild via SSH
+```bash
+# SSH into EC2
+ssh -i your-key.pem ubuntu@<ec2-ip>
+
+# Pull, build, and restart
+cd ~/ctf
+git pull origin main
+npm install          # Only needed if dependencies changed
+npm run build
+pm2 restart ctf-app
+```
+
+#### Option B: 1-Command Helper Script (`deploy.sh`)
+Create a helper script once on EC2:
+```bash
+nano ~/ctf/deploy.sh
+```
+Add:
+```bash
+#!/bin/bash
+set -e
+echo "🚀 Pulling latest changes from GitHub..."
+git pull origin main
+
+echo "📦 Installing dependencies..."
+npm install
+
+echo "🔨 Building Next.js application..."
+npm run build
+
+echo "🔄 Restarting application with PM2..."
+pm2 restart ctf-login
+
+echo "✅ Deployment complete!"
+```
+Make it executable:
+```bash
+chmod +x ~/ctf/deploy.sh
+```
+Now, whenever you push changes, simply run:
+```bash
+~/ctf/deploy.sh
+```
+
+### 7. Post-Event Teardown
 ```bash
 # AWS Console → EC2 → Instances → Select → Instance State → Terminate
 # OR via CLI:
@@ -318,7 +368,7 @@ aws ec2 terminate-instances --instance-ids <instance-id>
 3. `[ ]` Create `app/success/page.tsx` — server component, cookie gate → redirect, flag display
 4. `[ ]` Update `app/layout.tsx` — set page title to `Admin Portal — SecureCorp`
 5. `[ ]` Run locally: `npm run dev` — test login form in browser, confirm success page redirect, confirm direct nav to `/success` bounces to login
-6. `[ ]` Test with `curl` locally — confirm form-encoded POST returns `200` with cookie and `401` with `"Invalid credentials"`
+6. `[ ]` Test with `curl` locally — confirm form-encoded POST returns `200` with cookie and `200` with `"Invalid credentials"`
 7. `[ ]` Run Hydra locally against `localhost:3000` — confirm it cracks the password
 8. `[ ]` Build: `npm run build` — confirm clean build, no TypeScript errors
 9. `[ ]` Provision EC2, configure security group to venue IP range only
@@ -335,7 +385,7 @@ aws ec2 terminate-instances --instance-ids <instance-id>
 | Test | Command | Expected Result |
 |---|---|---|
 | Correct login via curl | `curl -X POST .../api/login -d "username=alex_wanders92&password=Bella2004"` | HTTP 200, `Set-Cookie: session=valid` |
-| Wrong password via curl | `curl -X POST .../api/login -d "username=alex_wanders92&password=wrong"` | HTTP 401, body contains `"Invalid credentials"` |
+| Wrong password via curl | `curl -X POST .../api/login -d "username=alex_wanders92&password=wrong"` | HTTP 200, body contains `"Invalid credentials"` |
 | Hydra crack | Full Hydra command against target | Hydra reports correct password found |
 | Direct `/success` access | Navigate to `/success` with no cookie | Redirects to `/` |
 | Browser login flow | Submit form with correct credentials | Redirects to `/success`, flag visible |
