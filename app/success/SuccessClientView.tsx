@@ -27,7 +27,7 @@ export default function SuccessClientView() {
     }
   }
 
-  const handleLogout = async () => {
+  const handleLogout = async (destination = '/login') => {
     setLoggingOut(true)
     try {
       await fetch('/api/logout', { method: 'POST' })
@@ -35,7 +35,7 @@ export default function SuccessClientView() {
       // proceed
     }
     document.cookie = 'session=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax'
-    window.location.href = '/'
+    window.location.href = destination
   }
 
   return (
@@ -154,17 +154,27 @@ export default function SuccessClientView() {
           {/* Footer & Actions */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#222] pt-6">
             <div className="text-xs font-mono text-zinc-500">
-              SHIFT PVT LTD // Internal CTF Challenge Node
+              SHIFT PVT LTD // INTERNAL DEVELOPER NODE
             </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#333] bg-[#ededed] px-4 py-2.5 text-xs font-mono font-semibold text-black shadow-sm transition-all hover:bg-white active:scale-[0.98] disabled:opacity-50 cursor-pointer"
-            >
-              <ArrowCounterClockwise size={14} className={loggingOut ? 'animate-spin' : ''} />
-              <span>{loggingOut ? 'Terminating Session...' : 'Log Out & Return to Login'}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => handleLogout('/')}
+                disabled={loggingOut}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#333] bg-[#1a1a1e] px-3.5 py-2 text-xs font-mono font-medium text-zinc-300 transition-all hover:bg-[#25252b] hover:text-white cursor-pointer"
+              >
+                Challenge Briefing
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLogout('/login')}
+                disabled={loggingOut}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#333] bg-[#ededed] px-4 py-2 text-xs font-mono font-semibold text-black shadow-sm transition-all hover:bg-white active:scale-[0.98] disabled:opacity-50 cursor-pointer"
+              >
+                <ArrowCounterClockwise size={14} className={loggingOut ? 'animate-spin' : ''} />
+                <span>{loggingOut ? 'Exiting...' : 'Log Out to Shift Login'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import { Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export interface ModernLoginSignupProps {
   companyName?: string;
@@ -259,6 +260,41 @@ export default function Component({
   return (
     <div style={{position:"relative",width:"100%",minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",background:"#000",color:"#fff",fontFamily:"'Geist',-apple-system,BlinkMacSystemFont,sans-serif"}}>
 
+      {/* Back to Challenge Briefing navigation */}
+      <div style={{position:"absolute",top:"1.25rem",left:"1.25rem",zIndex:20}}>
+        <Link
+          href="/"
+          style={{
+            display:"inline-flex",
+            alignItems:"center",
+            gap:"0.5rem",
+            fontSize:"0.825rem",
+            fontWeight:500,
+            color:"#a1a1aa",
+            textDecoration:"none",
+            padding:"0.45rem 0.85rem",
+            borderRadius:"0.5rem",
+            background:"rgba(18,18,18,0.8)",
+            border:"1px solid #27272a",
+            backdropFilter:"blur(12px)",
+            transition:"all 0.2s ease",
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.color = "#ffffff";
+            e.currentTarget.style.borderColor = "#3f3f46";
+            e.currentTarget.style.background = "rgba(24,24,27,0.95)";
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.color = "#a1a1aa";
+            e.currentTarget.style.borderColor = "#27272a";
+            e.currentTarget.style.background = "rgba(18,18,18,0.8)";
+          }}
+        >
+          <ArrowLeft size={15} />
+          <span>Challenge Briefing</span>
+        </Link>
+      </div>
+
       {/* WebGL Dot canvas */}
       <canvas ref={canvasRef} style={{position:"absolute",inset:0,zIndex:0}}/>
 
@@ -339,13 +375,21 @@ export default function Component({
             </button>
 
             <div style={{ marginTop: "0.75rem", fontSize: "0.75rem", color: "#666", textAlign: "center" }}>
-              Staff Access:{" "}
+              Staff Presets:{" "}
+              <button
+                type="button"
+                onClick={() => { setUsername('duskquill_13'); setPassword('Pippey_1995'); }}
+                style={{ background: "none", border: "none", color: "#34d399", textDecoration: "underline", cursor: "pointer", fontSize: "inherit", padding: 0 }}
+              >
+                duskquill_13 (Marisol)
+              </button>
+              {" · "}
               <button
                 type="button"
                 onClick={() => { setUsername('alex_wanders92'); setPassword('Bella2004'); }}
                 style={{ background: "none", border: "none", color: "#aaa", textDecoration: "underline", cursor: "pointer", fontSize: "inherit", padding: 0 }}
               >
-                alex_wanders92 / Bella2004
+                alex_wanders92
               </button>
             </div>
           </form>
