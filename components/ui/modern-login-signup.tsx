@@ -250,13 +250,6 @@ export default function Component({
     </div>
   );
 
-  const Footer = (
-    <div style={{marginTop:"0.85rem",fontSize:"0.75rem",color:"#666",lineHeight:1.5,textAlign:"center"}}>
-      By proceeding, you agree to creating an account with {companyName}<br/>subject to our{" "}
-      <a href="#" style={{color:"#888"}}>Terms of Service</a> and <a href="#" style={{color:"#888"}}>Privacy Policy</a>.
-    </div>
-  );
-
   return (
     <div style={{position:"relative",width:"100%",minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",background:"#000",color:"#fff",fontFamily:"'Geist',-apple-system,BlinkMacSystemFont,sans-serif"}}>
 
@@ -373,28 +366,7 @@ export default function Component({
                 <span>Continue with Credentials</span>
               )}
             </button>
-
-            <div style={{ marginTop: "0.75rem", fontSize: "0.75rem", color: "#666", textAlign: "center" }}>
-              Staff Presets:{" "}
-              <button
-                type="button"
-                onClick={() => { setUsername('duskquill_13'); setPassword('Pippey_1995'); }}
-                style={{ background: "none", border: "none", color: "#34d399", textDecoration: "underline", cursor: "pointer", fontSize: "inherit", padding: 0 }}
-              >
-                duskquill_13 (Marisol)
-              </button>
-              {" · "}
-              <button
-                type="button"
-                onClick={() => { setUsername('alex_wanders92'); setPassword('Bella2004'); }}
-                style={{ background: "none", border: "none", color: "#aaa", textDecoration: "underline", cursor: "pointer", fontSize: "inherit", padding: 0 }}
-              >
-                alex_wanders92
-              </button>
-            </div>
           </form>
-
-          {Footer}
         </div>
       </div>
     </div>
