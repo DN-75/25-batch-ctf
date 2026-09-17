@@ -55,7 +55,7 @@ export default function ChallengeLanding() {
         <div className="pl-4 py-1">
           [ATTACHMENT]:{" "}
           <a
-            href="/whatsapp_chat_20260908_024313_via_10015_io.jpg"
+            href="/chat.jpeg"
             download="leaked_whatsapp_chat.jpg"
             className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 cursor-pointer font-semibold"
           >

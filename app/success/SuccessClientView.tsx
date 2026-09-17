@@ -15,7 +15,7 @@ import {
 export default function SuccessClientView() {
   const [copied, setCopied] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
-  const flag = 'CTF{br0t3_f0rc3_1s_r34l}'
+  const flag = 'CTF{l00k_b3h1nd_th3_c0d3}'
 
   const handleCopy = async () => {
     try {

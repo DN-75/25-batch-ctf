@@ -2,9 +2,8 @@
 export const dynamic = 'force-dynamic'
 
 // ─── Hardcoded credentials (no database needed — single account) ───────────
-const VALID_USERNAME = 'Marisol_Dev'
-const DUSKQUILL_USERNAME = 'duskquill_13' // leaked in employee WhatsApp chat
-const VALID_PASSWORD = 'Pippey_1995' // generated via CUPP from persona details
+const VALID_USERNAME = 'Shift_EMP_84'
+const VALID_PASSWORD = 'Grace_1995' // generated via CUPP from persona details
 
 const ALT_USERNAME = 'alex_wanders92'
 const ALT_PASSWORD = 'Bella2004'
@@ -49,16 +48,9 @@ export async function POST(request: Request) {
 
   // ── Success condition ─────────────────────────────────────────────────────
   // STRICT: Access is ONLY granted when BOTH a valid username AND its matching password are provided.
-  const isMarisol =
-    (username.toLowerCase() === VALID_USERNAME.toLowerCase() ||
-      username.toLowerCase() === DUSKQUILL_USERNAME.toLowerCase()) &&
-    (password === VALID_PASSWORD || password === ALT_PASSWORD)
-
-  const isAlex =
-    username.toLowerCase() === ALT_USERNAME.toLowerCase() &&
-    password === ALT_PASSWORD
-
-  const isValidUser = isMarisol || isAlex
+  const isValidUser =
+    (username.toLowerCase() === VALID_USERNAME.toLowerCase() && password === VALID_PASSWORD) ||
+    (username.toLowerCase() === ALT_USERNAME.toLowerCase() && password === ALT_PASSWORD)
 
   if (isValidUser) {
     const isHtmlNav =
