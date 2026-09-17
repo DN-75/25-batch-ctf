@@ -1,9 +1,12 @@
-import Component from "@/components/ui/modern-login-signup";
+import ChallengeLanding from "@/components/challenge-landing";
+import type { Metadata } from "next";
 
-export default function LoginPage() {
-  return (
-    <main className="w-full min-h-screen bg-black">
-      <Component companyName="SHIFT PVT LTD" logoSrc="/logo.jpg" />
-    </main>
-  );
+export const metadata: Metadata = {
+  title: "M-Society // Operation Shift Breach",
+  description:
+    "M-Society Terminal Relay: Infiltrate Shift Pvt Ltd Internal Developer Portal.",
+};
+
+export default function HomePage() {
+  return <ChallengeLanding />;
 }

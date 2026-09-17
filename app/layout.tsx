@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Developer Portal — SHIFT PVT LTD",
   description: "SHIFT PVT LTD — Modern Cloud Engineering & Software Development Platform",
+  icons: {
+    icon: "/as.ico",
+  },
 };
 
 export default function RootLayout({
@@ -25,9 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-900 selection:bg-blue-600/10 selection:text-blue-600">
+      <body className="min-h-full flex flex-col bg-black text-white selection:bg-emerald-500/20 selection:text-emerald-400">
         {children}
       </body>
     </html>

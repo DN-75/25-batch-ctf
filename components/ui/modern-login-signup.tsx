@@ -2,7 +2,8 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2, AlertCircle } from 'lucide-react';
+import Link from 'next/link';
+import { Loader2, AlertCircle, ArrowLeft } from 'lucide-react';
 
 export interface ModernLoginSignupProps {
   companyName?: string;
@@ -249,15 +250,43 @@ export default function Component({
     </div>
   );
 
-  const Footer = (
-    <div style={{marginTop:"0.85rem",fontSize:"0.75rem",color:"#666",lineHeight:1.5,textAlign:"center"}}>
-      By proceeding, you agree to creating an account with {companyName}<br/>subject to our{" "}
-      <a href="#" style={{color:"#888"}}>Terms of Service</a> and <a href="#" style={{color:"#888"}}>Privacy Policy</a>.
-    </div>
-  );
-
   return (
     <div style={{position:"relative",width:"100%",minHeight:"100vh",display:"flex",alignItems:"center",justifyContent:"center",overflow:"hidden",background:"#000",color:"#fff",fontFamily:"'Geist',-apple-system,BlinkMacSystemFont,sans-serif"}}>
+
+      {/* Back to Challenge Briefing navigation */}
+      <div style={{position:"absolute",top:"1.25rem",left:"1.25rem",zIndex:20}}>
+        <Link
+          href="/"
+          style={{
+            display:"inline-flex",
+            alignItems:"center",
+            gap:"0.5rem",
+            fontSize:"0.825rem",
+            fontWeight:500,
+            color:"#a1a1aa",
+            textDecoration:"none",
+            padding:"0.45rem 0.85rem",
+            borderRadius:"0.5rem",
+            background:"rgba(18,18,18,0.8)",
+            border:"1px solid #27272a",
+            backdropFilter:"blur(12px)",
+            transition:"all 0.2s ease",
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.color = "#ffffff";
+            e.currentTarget.style.borderColor = "#3f3f46";
+            e.currentTarget.style.background = "rgba(24,24,27,0.95)";
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.color = "#a1a1aa";
+            e.currentTarget.style.borderColor = "#27272a";
+            e.currentTarget.style.background = "rgba(18,18,18,0.8)";
+          }}
+        >
+          <ArrowLeft size={15} />
+          <span>Challenge Briefing</span>
+        </Link>
+      </div>
 
       {/* WebGL Dot canvas */}
       <canvas ref={canvasRef} style={{position:"absolute",inset:0,zIndex:0}}/>
@@ -337,20 +366,7 @@ export default function Component({
                 <span>Continue with Credentials</span>
               )}
             </button>
-
-            <div style={{ marginTop: "0.75rem", fontSize: "0.75rem", color: "#666", textAlign: "center" }}>
-              Staff Access:{" "}
-              <button
-                type="button"
-                onClick={() => { setUsername('alex_wanders92'); setPassword('Bella2004'); }}
-                style={{ background: "none", border: "none", color: "#aaa", textDecoration: "underline", cursor: "pointer", fontSize: "inherit", padding: 0 }}
-              >
-                alex_wanders92 / Bella2004
-              </button>
-            </div>
           </form>
-
-          {Footer}
         </div>
       </div>
     </div>
