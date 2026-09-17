@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 
 // ─── Hardcoded credentials (no database needed — single account) ───────────
 const VALID_USERNAME = 'Shift_EMP_84'
-const VALID_PASSWORD = 'Gracefenn99' // generated via CUPP from persona details
+const VALID_PASSWORD = 'Grace_1995' // generated via CUPP from persona details
 
 const ALT_USERNAME = 'alex_wanders92'
 const ALT_PASSWORD = 'Bella2004'
